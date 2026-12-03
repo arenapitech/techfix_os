@@ -1,5 +1,5 @@
 import os
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 
 
 
@@ -17,11 +17,15 @@ def conectar():
         autocommit=True
     )
 
-def consultar():
-    pass
+def consultar(db, sql, dados=()):
+    with closing(db.cursor()) as cursor:
+        cursor.execute(sql, dados)
+        return cursor.fetchall()
 
-def executar():
-    pass
+def executar(db, sql, dados=()):
+    with closing(db.cursor()) as cursor:
+        cursor.execute(sql, dados)
+        return cursor.lastrowid
 
 @contextmanager
 def transacao():
