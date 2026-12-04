@@ -12,9 +12,8 @@ def conectar():
         host=os.getenv("DB_HOST", "localhost"),
         user=os.environ["DB_USER"],
         password=os.environ["DB_PASSWORD"],
-        database="techfix-os",
-        charset="utf8mb4",
-        autocommit=True
+        database=os.environ["DB_BANCO"],
+        charset="utf8mb4", autocommit=True
     )
 
 def consultar(db, sql, dados=()):
@@ -28,5 +27,11 @@ def executar(db, sql, dados=()):
         return cursor.lastrowid
 
 @contextmanager
-def transacao():
-    pass
+def transacao(db):
+    db.begin()          # 1. ANTES: roda ao entrar no 'with'
+    try:
+        yield           # 2. PAUSA: entrega o controle para o seu código dentro do 'with'
+        db.commit()     # 3. DEPOIS (sucesso): roda quando o bloco 'with' termina sem erros
+    except Exception:
+        db.rollback()   # 3. DEPOIS (erro): roda se alguma query dentro do 'with' falhar
+        raise
