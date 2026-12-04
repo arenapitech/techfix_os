@@ -16,12 +16,13 @@ class PaginaNovaOS(QWidget):
         # form.addRow(botao("Abrir OS", self.salvar))
 
       
-    # def salvar(self):
-    #     try:
-    #         (self.db, self.nome.text(), self.telefone.text())
-    #         self.nome.clear()
-    #         self.telefone.clear()
-    #         self.atualizar()
-    #     except Exception as erro:
-    #         QMessageBox.warning(self, "Atenção", str(erro))
+    def salvar(self):
+        try:
+            numero = abrir_os(self.db, self.cliente.currentData(), self.equipamento.text(),self.defeito.text())
+            
+            self.nome.clear()
+            self.telefone.clear()
+            self.atualizar()
+        except Exception as erro:
+            QMessageBox.warning(self, "Atenção", str(erro))
             

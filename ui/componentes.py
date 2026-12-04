@@ -2,22 +2,18 @@ from typing import Self
 
 from PySide6.QtWidgets import QPushButton, QTableWidget,QHeaderView, QAbstractItemView, QTableWidgetItem
 
-def botao(texto, acao, formatacao=[]):
+def botao(texto, acao, formatacao=None):
     widget = QPushButton(texto)
     widget.clicked.connect(acao)
     
 
-    # if cor == None:
-    #     cor = "#cccccc"
-    print(formatacao[0])
-
-
-    widget.setStyleSheet(f"""
-        background-color: {formatacao[0]};
-        color: {formatacao[1]};
-        font-size: {formatacao[2]}px;
-        border-radius: {formatacao[3]}px;
-    """)
+    if formatacao != None:
+        widget.setStyleSheet(f"""
+            background-color: {formatacao[0]};
+            color: {formatacao[1]};
+            font-size: {formatacao[2]}px;
+            border-radius: {formatacao[3]}px;
+        """)
         
     
     return widget

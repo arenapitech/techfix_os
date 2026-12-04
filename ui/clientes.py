@@ -6,7 +6,7 @@ from servicos.clientes import listar_clientes, cadastrar_cliente
 class PaginaClientes(QWidget):
     def __init__(self,db):
         super().__init__()
-        self.formatacao = ["#ff000f", "#ffffff",18,5]
+        self.formatacao = ["#ff000f", "#ffffff",24,5]
         self.db=db
         layout = QVBoxLayout(self)
         form = QFormLayout()
