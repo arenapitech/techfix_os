@@ -9,7 +9,8 @@ def main():
     
     try:
         db = conectar()
-        janela = Janela(db)
+        usuario = (1, "Administrador")
+        janela = Janela(db,usuario)
         janela.show()
         return app.exec()
     

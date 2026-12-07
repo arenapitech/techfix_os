@@ -3,15 +3,14 @@ from ui.clientes import PaginaClientes
 from ui.nova_os import PaginaNovaOS
 
 class Janela(QTabWidget):
-    def __init__(self, db):
+    def __init__(self, db, usuario):
         super().__init__()
         
-        
-        self.setWindowTitle("TechFix | Ordens de serviço")
+        self.setWindowTitle(f"TechFix | Ordens de serviço • {usuario[1]}")
         self.resize(1100, 650)
         
         self.addTab(PaginaClientes(db),"Clientes")
-        self.addTab(PaginaNovaOS(db),"Nova OS")
+        self.addTab(PaginaNovaOS(db,usuario),"Nova OS")
         # self.addTab("Ordens de serviço")
         
         self.currentChanged.connect(self.atualizar_pagina)

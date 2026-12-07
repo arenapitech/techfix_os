@@ -1,28 +1,59 @@
-from PySide6.QtWidgets import QFormLayout, QLineEdit, QWidget, QComboBox,QMessageBox
-from ui.componentes import botao
+from pydoc import text
+from tkinter import N
+from turtle import width
+
+from PySide6.QtWidgets import QFormLayout, QLineEdit,QWidget, QComboBox,QMessageBox, QLabel
+from servicos.ordens import abrir_os
+from ui.componentes import aviso, botao,campo,titulo
 
 
 class PaginaNovaOS(QWidget):
-    def __init__(self,db):
+    def __init__(self,db,usuario):
         super().__init__()
-        self.db=db
+        self.db,self.usuario = db,usuario
         form = QFormLayout(self)
-        self.cliente = QComboBox()
-        self.equipamento = QLineEdit()
-        self.defeito = QLineEdit()
-        form.addRow("Cliente:", self.cliente)
-        form.addRow("Equipamento",self.equipamento)
-        form.addRow("Defeito:", self.defeito)
-        # form.addRow(botao("Abrir OS", self.salvar))
+        self.titulo = titulo('Nova ordem de serviço')
+        
+        form.addRow(self.titulo)
+        self.cliente,self.equipamento = QComboBox(),QComboBox()
+        self.defeito, self.acessorios = campo(255), campo(255)
+        
+        form.addRow("Cliente *", self.cliente)
+        form.addRow("Equipamento *",self.equipamento)
+        form.addRow("Defeito Relatado *", self.defeito)
+        form.addRow('Acessórios entregues ', self.acessorios)
+        form.addRow('Status inicial', QLabel('Recebido'))
+        form.addRow('operador', QLabel(usuario[1]))
+        form.addRow(botao("Abrir ordem de serviço", self.salvar))
+        
+        # self.cliente.currentIndexChanged.connect(self.atualizar_equipamento)
+        self.equipamento.currentIndexChanged.connect(self.habilitar)
+
 
       
+    def habilitar(self):
+        self.salvar_botao.setEnable(self.equipamento.currentData() is not None)
+    
+    # def atualizar_equipamentos(self):
+    #     anterior = self.equipamento.currentData()
+    #     self.equipamento.clear()
+    #     self.equipamento.addItem('Selecione um equipamento',None)
+    #     cliente = self.cliente.currentData()
+    #     try:
+    #         if cliente is not None:
+    #             for i,_,tipo,marca,modelo,serie in listar_equipamentos(self.db,cliente):
+    #                 self.equipamento.addItem(f'#{i} · {TIPOS[tipo]} {marca or ""} {modelo or ""} ({serie or "sem série"})',i)
+    #         self.equipamento.setCurrentIndex(max(0,self.equipamento.findData(anterior)))
+    #     except Exception as erro:
+    #         aviso(self,erro)
+    #     self.habilitar()
+        
     def salvar(self):
         try:
-            numero = abrir_os(self.db, self.cliente.currentData(), self.equipamento.text(),self.defeito.text())
-            
-            self.nome.clear()
-            self.telefone.clear()
+            numero = abrir_os(self.db, self.cliente.currentData(), self.equipamento.currentData(),self.defeito.text(),self.usuario[0],self.acessorios.text())
+            self.defeito.clear()
+            self.acessorios.clear()
+            QMessageBox.information(self,'Techfix', f'OS #{numero} aberta com sucesso.')
             self.atualizar()
         except Exception as erro:
-            QMessageBox.warning(self, "Atenção", str(erro))
-            
+            aviso(self, erro)            
