@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QTabWidget
 from ui.clientes import PaginaClientes
+from ui.equipamentos import PaginaEquipamentos
 from ui.nova_os import PaginaNovaOS
 
 class Janela(QTabWidget):
@@ -10,8 +11,8 @@ class Janela(QTabWidget):
         self.resize(1100, 650)
         
         self.addTab(PaginaClientes(db),"Clientes")
+        self.addTab(PaginaEquipamentos(db),"Equipamento")
         self.addTab(PaginaNovaOS(db,usuario),"Nova OS")
-        # self.addTab("Ordens de serviço")
         
         self.currentChanged.connect(self.atualizar_pagina)
         self.atualizar_pagina(self.currentIndex())

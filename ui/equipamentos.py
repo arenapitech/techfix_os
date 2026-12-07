@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QFormLayout,QComboBox
-from ui.componentes import titulo
+from servicos.equipamentos import TIPOS
+from ui.componentes import botao,tabela,campo,titulo
 
 
 class PaginaEquipamentos(QWidget):
@@ -12,7 +13,22 @@ class PaginaEquipamentos(QWidget):
         self.cliente = QComboBox()
         self.tipo = QComboBox()
         
+        for chave,nome in TIPOS.items():
+            self.tipo.addItem(nome,chave)
+        self.marca,self.modelo,self.serie = (campo(45) for _ in range(3))
         
+        for rotulo,widget in [
+            ('Cliente *',self.cliente),
+            ('Tipo *',self.tipo),
+            ('Marca',self.marca),('Modelo',self.modelo),
+            ('Número de série',self.serie)]:
+            
+            form.addRow(rotulo,widget)
+            
+        form.addRow(botao('Salvar equipamento',self.salvar))
+        layout.addLayout(form)
+        self.tabela = tabela(['ID','Cliente','Tipo','Marca','Modelo','Série'])
+        layout.addWidget(self.tabela)
         
         
         
