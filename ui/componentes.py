@@ -40,10 +40,12 @@ def campo(limite, dica = ''):
     widget = QLineEdit()
     widget.setMaxLength(limite)
     widget.setPlaceholderText("dica")
+    return widget
 
 def titulo(texto):
     widget = QLabel(texto)
     widget.setStyleSheet('font-size: 20px; font-weight: 600;')
+    return widget
 
 def aviso(pai, erro):
      QMessageBox.warning(pai, "Atenção", str(erro))

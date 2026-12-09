@@ -30,10 +30,22 @@ class PaginaEquipamentos(QWidget):
         self.tabela = tabela(['ID','Cliente','Tipo','Marca','Modelo','Série'])
         layout.addWidget(self.tabela)
         
+
         
+    def atualizar(self):
+        combo_clientes(self.cliente,listar_clientes(self.db))
+        preencher(self.tabela,[(i,n,TIPOS[t],m,mo,s) for i,n,t,m,mo,s in listar_equipamentos(self.db)])
         
-        
-        
+
+    def salvar(self):
+        try:
+            cadastrar_equipamento(self.db,self.cliente.currentData(),self.tipo.currentData(),self.marca.text(),self.modelo.text(),self.serie.text())
+            for widget in (self.marca,self.modelo,self.serie):
+                widget.clear()
+            self.atualizar()
+        except Exception as erro:
+            aviso(self,erro)
+
         
         
         
