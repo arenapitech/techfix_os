@@ -49,3 +49,15 @@ def titulo(texto):
 
 def aviso(pai, erro):
      QMessageBox.warning(pai, "Atenção", str(erro))
+
+def combo_clientes(widget, clientes):
+    selecionado = widget.currentData()
+    widget.blockSignals(True)
+    try:
+        widget.clear()
+        widget.addItem('Selecione um cliente',None)
+        for numero,nome,telefone,*_ in clientes:
+            widget.addItem(f'{nome} · {telefone or "sem telefone"} (#{numero})',numero)
+        widget.setCurrentIndex(max(0,widget.findData(selecionado)))
+    finally:
+        widget.blockSignals(False)

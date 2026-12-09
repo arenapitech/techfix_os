@@ -4,7 +4,7 @@ from turtle import width
 
 from PySide6.QtWidgets import QFormLayout, QLineEdit,QWidget, QComboBox,QMessageBox, QLabel
 from servicos.ordens import abrir_os
-from ui.componentes import aviso, botao,campo,titulo
+from ui.componentes import aviso, botao,campo,titulo, combo_clientes
 
 
 class PaginaNovaOS(QWidget):
@@ -26,9 +26,8 @@ class PaginaNovaOS(QWidget):
         form.addRow('operador', QLabel(usuario[1]))
         form.addRow(botao("Abrir ordem de serviço", self.salvar))
         
-        # self.cliente.currentIndexChanged.connect(self.atualizar_equipamento)
+        self.cliente.currentIndexChanged.connect(self.atualizar_equipamentos)
         self.equipamento.currentIndexChanged.connect(self.habilitar)
-
 
       
     def atualizar(self):
