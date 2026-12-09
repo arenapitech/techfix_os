@@ -31,29 +31,32 @@ class PaginaNovaOS(QWidget):
 
 
       
+    def atualizar(self):
+        combo_clientes(self.cliente,listar_clientes(self.db))
+        self.atualizar_equipamentos()
+
     def habilitar(self):
-        self.salvar_botao.setEnable(self.equipamento.currentData() is not None)
-    
-    # def atualizar_equipamentos(self):
-    #     anterior = self.equipamento.currentData()
-    #     self.equipamento.clear()
-    #     self.equipamento.addItem('Selecione um equipamento',None)
-    #     cliente = self.cliente.currentData()
-    #     try:
-    #         if cliente is not None:
-    #             for i,_,tipo,marca,modelo,serie in listar_equipamentos(self.db,cliente):
-    #                 self.equipamento.addItem(f'#{i} · {TIPOS[tipo]} {marca or ""} {modelo or ""} ({serie or "sem série"})',i)
-    #         self.equipamento.setCurrentIndex(max(0,self.equipamento.findData(anterior)))
-    #     except Exception as erro:
-    #         aviso(self,erro)
-    #     self.habilitar()
-        
+        self.salvar_botao.setEnabled(self.equipamento.currentData() is not None)
+
+    def atualizar_equipamentos(self):
+        anterior = self.equipamento.currentData()
+        self.equipamento.clear()
+        self.equipamento.addItem('Selecione um equipamento',None)
+        cliente = self.cliente.currentData()
+        try:
+            if cliente is not None:
+                for i,_,tipo,marca,modelo,serie in listar_equipamentos(self.db,cliente):
+                    self.equipamento.addItem(f'#{i} · {TIPOS[tipo]} {marca or ""} {modelo or ""} ({serie or "sem série"})',i)
+            self.equipamento.setCurrentIndex(max(0,self.equipamento.findData(anterior)))
+        except Exception as erro:
+            aviso(self,erro)
+        self.habilitar()
+
     def salvar(self):
         try:
-            numero = abrir_os(self.db, self.cliente.currentData(), self.equipamento.currentData(),self.defeito.text(),self.usuario[0],self.acessorios.text())
+            numero = abrir_os(self.db,self.cliente.currentData(),self.equipamento.currentData(),self.defeito.text(),self.usuario[0],self.acessorios.text())
             self.defeito.clear()
             self.acessorios.clear()
-            QMessageBox.information(self,'Techfix', f'OS #{numero} aberta com sucesso.')
-            self.atualizar()
+            QMessageBox.information(self,'TechFix',f'OS #{numero} aberta com sucesso.')
         except Exception as erro:
-            aviso(self, erro)            
+            aviso(self,erro)
