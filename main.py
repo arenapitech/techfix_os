@@ -3,6 +3,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 from banco import conectar
 from ui.janela import Janela
 
+
 def main():
     app = QApplication(sys.argv)
     db = None

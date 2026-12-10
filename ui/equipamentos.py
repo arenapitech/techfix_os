@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QFormLayout,QComboBox
-from servicos.equipamentos import TIPOS
-from ui.componentes import botao,tabela,campo,titulo, combo_clientes, aviso
-
+from servicos.equipamentos import TIPOS, cadastrar_equipamento, listar_equipamentos
+from servicos.clientes import listar_clientes
+from ui.componentes import *
 
 class PaginaEquipamentos(QWidget):
     def __init__(self,db):

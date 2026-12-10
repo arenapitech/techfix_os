@@ -2,6 +2,7 @@ from PySide6.QtWidgets import QTabWidget
 from ui.clientes import PaginaClientes
 from ui.equipamentos import PaginaEquipamentos
 from ui.nova_os import PaginaNovaOS
+from ui.ordens import PaginaOrdens
 
 class Janela(QTabWidget):
     def __init__(self, db, usuario):
@@ -13,6 +14,7 @@ class Janela(QTabWidget):
         self.addTab(PaginaClientes(db),"Clientes")
         self.addTab(PaginaEquipamentos(db),"Equipamento")
         self.addTab(PaginaNovaOS(db,usuario),"Nova OS")
+        # self.addTab(PaginaOrdens(db,usuario),"Ordens de serviço")
         
         self.currentChanged.connect(self.atualizar_pagina)
         self.atualizar_pagina(self.currentIndex())
