@@ -2,7 +2,8 @@ import sys
 from PySide6.QtWidgets import QApplication, QMessageBox
 from banco import conectar
 from ui.janela import Janela
-
+from ui.Login import Login
+from servicos.usuarios import autenticar
 
 def main():
     app = QApplication(sys.argv)
@@ -10,8 +11,11 @@ def main():
     
     try:
         db = conectar()
-        usuario = (1, "Administrador")
-        janela = Janela(db,usuario)
+        login = Login(db)
+        
+        # usuario = (1, "Administrador")
+        # print(autenticar(db,"ft2026"))
+        janela = Janela(db,login.usuario)
         janela.show()
         return app.exec()
     
